@@ -672,7 +672,7 @@ window.__ModuleLoader__.load({
 .dva-btn { appearance: none; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 6px 12px; border-radius: var(--dsw-radius-sm); border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); font-family: inherit; font-size: 13px; line-height: 18px; cursor: pointer; white-space: nowrap; transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease; }
 .dva-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
 .dva-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.dva-btn-primary { background: var(--dsw-alias-button-primary-fill); border-color: transparent; color: var(--dsw-alias-label-on-color); font-weight: 500; }
+.dva-btn-primary { background: var(--dsw-alias-button-primary-fill); border-color: transparent; color: var(--dsw-alias-label-primary-foreground, #111); font-weight: 500; }
 .dva-btn-primary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover); }
 .dva-btn-subtle { background: transparent; border-color: var(--dsw-alias-border-l2); color: var(--dsw-alias-label-secondary); }
 .dva-btn-ghost { background: transparent; border-color: transparent; color: var(--dsw-alias-label-secondary); }
