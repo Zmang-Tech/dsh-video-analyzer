@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install bundled media tools
+        run: npm install --no-audit --no-fund
+
+      - name: Package and bundle validation
+        run: npm run check
+
+      - name: Syntax check
+        run: |
+          node --check index.js
+          node --check client.mjs
+          for file in lib/*.js scripts/*.mjs tests/*.mjs; do node --check "$file"; done
+
+      - name: Build release zip
+        run: python3 scripts/build_zip.py
+
+      - name: Upload release zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-video-analyzer-release
+          path: dist/dsh-video-analyzer-v*.zip
+          if-no-files-found: error

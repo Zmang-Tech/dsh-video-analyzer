@@ -1,0 +1,82 @@
+{
+  "name": "dsh-video-analyzer",
+  "version": "0.1.0",
+  "description": "Video analysis workspace for DeepSeek Harness: import a local file or a video URL, normalize it to a compact frame-preserving H.264 proxy, step through frames, ask an AI about one frame or a range, and let the agent inspect frames with a tool.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Zmang-Tech",
+    "url": "https://github.com/Zmang-Tech"
+  },
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "homepage": "https://github.com/Zmang-Tech/dsh-video-analyzer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zmang-Tech/dsh-video-analyzer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zmang-Tech/dsh-video-analyzer/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "video",
+    "video-analysis",
+    "frame-analysis",
+    "ffmpeg",
+    "vision"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node scripts/validate.mjs && node --test tests/",
+    "build:zip": "python scripts/build_zip.py",
+    "prepublishOnly": "npm run check"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.mjs",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.mjs",
+    "lib",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+dsh-video-analyzer
+Copyright 2026 Zmang-Tech
+
+This product includes and invokes FFmpeg and FFprobe as separate executable
+programs, installed through the npm packages @ffmpeg-installer/ffmpeg and
+@ffprobe-installer/ffprobe. FFmpeg is licensed under the GNU General Public
+License (GPL) version 3 or later, depending on the build; FFprobe is part of
+the FFmpeg project and carries the same license. The plugin does not link
+against FFmpeg libraries; it runs the programs as separate processes.
+
+FFmpeg project: https://ffmpeg.org/
+FFmpeg source code: https://ffmpeg.org/download.html
+GPLv3 text: https://www.gnu.org/licenses/gpl-3.0.html
+
+The plugin's own source files are licensed under the Apache License, Version
+2.0; see LICENSE. The FFmpeg binaries remain under their own license and are
+not covered by the plugin's Apache-2.0 license.
+
+The plugin icon and preview illustration are original artwork by Zmang-Tech.

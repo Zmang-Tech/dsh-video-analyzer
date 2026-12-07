@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "title": "Video analyzer",
+    "description": "Turn a local video or direct video URL into a frame-accurate workspace. The plugin keeps every source frame in a compact H.264 proxy, lets you step, jump, and select frame ranges, asks a vision model about one frame or a range, and gives the agent a video_analyzer tool for its own frame inspection.",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": "Video analyzer",
+  "sidebar": "Video analyzer"
+}

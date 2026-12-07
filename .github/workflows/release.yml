@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Install bundled media tools
+        run: npm install --no-audit --no-fund
+
+      - name: Validate and test
+        run: npm run check
+
+      - name: Build release zip
+        run: python3 scripts/build_zip.py
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          tag="${{ github.ref_name }}"
+          if ! printf '%s' "$tag" | grep -q '^v'; then tag="v$version"; fi
+          gh release create "$tag" "dist/dsh-video-analyzer-v$version.zip" \
+            --title "dsh-video-analyzer $tag" \
+            --notes-file CHANGELOG.md \
+            --target "${{ github.sha }}" || \
+          gh release upload "$tag" "dist/dsh-video-analyzer-v$version.zip" --clobber
+
+      - name: Publish to npm
+        if: ${{ env.NPM_TOKEN != '' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public

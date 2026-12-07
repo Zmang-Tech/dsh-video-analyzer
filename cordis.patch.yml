@@ -1,0 +1,6 @@
+# dsh-video-analyzer bundle: the row loads the Host half (media pipeline,
+# JSON/streaming routes, and the agent tool); `dsh.client` in package.json makes
+# the Web app load client.js, which registers the video workspace panel.
+- insert:
+    - id: video-analyzer
+      name: dsh-video-analyzer
