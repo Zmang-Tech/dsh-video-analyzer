@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1 — 2026-12-07
+
+- The analysis chat now always follows the model selected in the current conversation; the manual
+  model route is only a fallback when no conversation is open.
+- Auxiliary frame analysis uses the conversation model's lowest reasoning effort and a proper
+  output budget, fixing "模型没有返回内容" on reasoning-heavy models whose reasoning consumed the
+  old 1600-token budget.
+- Retries once with a larger output budget when reasoning exhausts `max-tokens`, and reports the
+  finish reason and output-token count when a model still returns no visible text.
+- The model chip and settings now explain that the panel follows the conversation model.
+
 ## 0.1.0 — 2026-12-07
 
 - First release by Zmang-Tech.

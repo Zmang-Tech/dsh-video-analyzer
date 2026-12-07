@@ -34,8 +34,8 @@ Author: **Zmang-Tech**
 - **Frame ranges** — mark in/out points with draggable handles, then ask the vision model to analyze
   the selected segment instead of a single frame.
 - **Ask the AI about the current frame or range** — the analysis chat sends the actual decoded frames
-  to an image-capable model and streams the answer back. Each completed exchange is saved in the
-  plugin's local analysis history.
+  to the model selected in the current conversation and streams the answer back. Each completed
+  exchange is saved in the plugin's local analysis history.
 - **Agent frame inspection** — the `video_analyzer` tool lets the agent list videos, request any
   frame, request up to eight evenly spaced frames from a range, and see the images itself. It can
   step forward and backward by frame index or timestamp, or import a direct URL on its own.

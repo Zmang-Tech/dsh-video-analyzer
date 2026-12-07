@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fsp from 'node:fs/promises'
 import path from 'node:path'
 import { VideoStore } from '../lib/store.js'
-import { VideoAnalyzerService, buildAnalysisText } from '../lib/service.js'
+import { VideoAnalyzerService, buildAnalysisText } from '../lib/service.mjs'
 import { createHandlers } from '../lib/routes.js'
 import { createToolDefinition } from '../lib/tools.js'
 
@@ -97,6 +97,80 @@ test('resolveChatRoute follows explicit provider/model settings', async () => {
     await fsp.rm(directory, { recursive: true, force: true })
   }
 })
+
+test('conversation model wins over settings and uses lowest analysis effort', async () => {
+  const { directory, store, service, video, llm } = await makeService('service-agent-route')
+  try {
+    llm.resolveModelInfo = async () => ({
+      provider: 'fake',
+      model: 'vision',
+      inputModalities: ['text', 'image'],
+      defaultMaxTokens: 8192,
+      reasoning: { efforts: [{ id: 'off', name: 'Off' }, { id: 'max', name: 'Max' }] },
+    })
+    store.saveSettings({ chatProvider: 'fake', chatModel: 'pinned-elsewhere' })
+    service.setAgent({
+      id: 'agent-1',
+      model: { current: () => ({ provider: 'fake', model: 'vision', reasoningEffort: 'max' }) },
+      session: { requestHeader: () => null },
+      options: {},
+    })
+    const route = await service.resolveChatRoute(true)
+    assert.equal(route.source, 'agent')
+    assert.equal(route.provider, 'fake')
+    assert.equal(route.model, 'vision')
+    assert.equal(route.reasoningEffort, 'max')
+    assert.equal(route.analysisEffort, 'off')
+    assert.equal(route.maxTokens, 8192)
+    assert.equal(service.chatCapability().source, 'agent')
+
+    const result = await service.analyze({ videoId: video.id, mode: 'frame', frame: 1, onEvent: () => {} })
+    assert.equal(result.text, '画面里有一只猫。')
+    assert.equal(llm.inputs[0].reasoningEffort, 'off')
+    assert.equal(llm.inputs[0].maxTokens, 8192)
+  } finally {
+    await service.dispose()
+    await fsp.rm(directory, { recursive: true, force: true })
+  }
+})
+
+test('analyze retries once with a larger budget when reasoning exhausts max-tokens', async () => {
+  const { directory, store, service, video, llm } = await makeService('service-retry')
+  try {
+    llm.resolveModelInfo = async () => ({
+      provider: 'fake',
+      model: 'vision',
+      inputModalities: ['text', 'image'],
+      defaultMaxTokens: 4096,
+      reasoning: { efforts: [{ id: 'off', name: 'Off' }] },
+    })
+    let calls = 0
+    llm.stream = async function* stream(input) {
+      this.inputs.push(input)
+      calls += 1
+      if (calls === 1) {
+        yield { type: 'finish', reason: { kind: 'max-tokens' } }
+        return
+      }
+      yield { type: 'text-delta', text: '第二次拿到了答案。' }
+      yield { type: 'finish', reason: { kind: 'stop' } }
+    }
+    service.setAgent({
+      id: 'agent-retry',
+      model: { current: () => ({ provider: 'fake', model: 'vision' }) },
+      session: { requestHeader: () => null },
+      options: {},
+    })
+    const result = await service.analyze({ videoId: video.id, mode: 'frame', frame: 2, onEvent: () => {} })
+    assert.equal(result.text, '第二次拿到了答案。')
+    assert.equal(llm.inputs.length, 2)
+    assert.ok(llm.inputs[1].maxTokens > llm.inputs[0].maxTokens)
+  } finally {
+    await service.dispose()
+    await fsp.rm(directory, { recursive: true, force: true })
+  }
+})
+
 
 test('analysisFrames spreads frame and range requests', async () => {
   const { directory, store, service, video } = await makeService('service-frames')

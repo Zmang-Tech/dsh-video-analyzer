@@ -1,6 +1,6 @@
 {
   "name": "dsh-video-analyzer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Video analysis workspace for DeepSeek Harness: import a local file or a video URL, normalize it to a compact frame-preserving H.264 proxy, step through frames, ask an AI about one frame or a range, and let the agent inspect frames with a tool.",
   "license": "Apache-2.0",
   "author": {

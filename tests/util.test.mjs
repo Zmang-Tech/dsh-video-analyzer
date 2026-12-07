@@ -15,7 +15,7 @@ import {
   buildAnalysisText,
   formatTimestamp,
   spreadFrames,
-} from '../lib/service.js'
+} from '../lib/service.mjs'
 import { normalizeSettings, publicVideo } from '../lib/store.js'
 import { DEFAULT_SETTINGS, MAX_TOOL_FRAMES } from '../lib/constants.js'
 

@@ -10,7 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { API_PREFIX, PLUGIN_ID } from './lib/constants.js'
 import { createHandlers } from './lib/routes.js'
-import { VideoAnalyzerService } from './lib/service.js'
+import { VideoAnalyzerService } from './lib/service.mjs'
 import { VideoStore } from './lib/store.js'
 import { createToolDefinition } from './lib/tools.js'
 import { shortError } from './lib/errors.js'
@@ -106,8 +106,17 @@ export async function apply(ctx) {
   const service = new VideoAnalyzerService({ ctx, store, logger })
   await service.init()
 
-  // The page's analysis chat follows the newest live Agent unless the user
-  // pinned a provider/model in settings. Keep only live Agent references.
+  // The page's analysis chat follows the live conversation's selected model.
+  // Seed already-created Agents first: a plugin reload must not forget the
+  // conversation that is already open when `agent/created` has fired.
+  try {
+    const registry = ctx.get('agents')
+    if (registry && typeof registry.list === 'function') {
+      for (const agent of registry.list()) service.setAgent(agent)
+    }
+  } catch (error) {
+    logger.warn(`[${PLUGIN_ID}] cannot seed live agents: ${shortError(error)}`)
+  }
   ctx.on('agent/created', ({ agent }) => {
     service.setAgent(agent)
   })
