@@ -1,5 +1,11 @@
 # dsh-video-analyzer
 
+[English](README.md) · **简体中文**
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="视频分析工作台：导入视频、逐帧查看、选择片段并让 AI 分析" width="1000">
+</p>
+
 DeepSeek Harness 的视频分析工作台：从浏览器上传、网络直链或 Host 本机路径导入一段小于 1 小时的视频，
 统一转码成紧凑、可精确 seek 的 H.264 代理文件，让你和智能体都能逐帧查看、选择片段并向 AI 提问。
 

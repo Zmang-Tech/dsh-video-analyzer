@@ -1,5 +1,11 @@
 # dsh-video-analyzer
 
+**English** · [简体中文](README.zh-CN.md)
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="Video analyzer workspace with import sources, frame controls, and AI analysis" width="1000">
+</p>
+
 A video analysis workspace for [DeepSeek Harness](https://github.com/deepseek-ai). Import a video
 shorter than one hour from a browser upload, a direct HTTP(S) URL, or a Host-local path. The plugin
 normalizes it to one compact, seekable H.264 proxy and gives both you and the agent frame-accurate
