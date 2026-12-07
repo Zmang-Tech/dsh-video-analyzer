@@ -3,7 +3,15 @@
 **English** · [简体中文](README.zh-CN.md)
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="Video analyzer workspace with import sources, frame controls, and AI analysis" width="1000">
+  <img src="docs/screenshot.png" alt="Video analyzer empty workspace with upload, URL, and Host path import sources" width="1000">
+  <br>
+  <sub>Empty workspace: import by upload, direct URL, or a Host-local path</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshot-workspace.webp" alt="Loaded video workspace with frame preview, timeline, frame stepping, and AI analysis" width="1000">
+  <br>
+  <sub>Loaded video: frame-accurate player, range selection, and AI analysis</sub>
 </p>
 
 A video analysis workspace for [DeepSeek Harness](https://github.com/deepseek-ai). Import a video

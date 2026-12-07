@@ -3,7 +3,15 @@
 [English](README.md) · **简体中文**
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="视频分析工作台：导入视频、逐帧查看、选择片段并让 AI 分析" width="1000">
+  <img src="docs/screenshot.png" alt="视频分析空状态：上传、网络链接或 Host 本机路径导入" width="1000">
+  <br>
+  <sub>空状态：上传文件、网络直链或 Host 本机路径导入</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshot-workspace.webp" alt="载入视频后的工作台：逐帧预览、时间轴、片段标记与 AI 分析" width="1000">
+  <br>
+  <sub>载入视频：逐帧播放器、片段选择与 AI 分析</sub>
 </p>
 
 DeepSeek Harness 的视频分析工作台：从浏览器上传、网络直链或 Host 本机路径导入一段小于 1 小时的视频，
