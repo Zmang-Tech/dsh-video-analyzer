@@ -35,8 +35,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/",
-    "check": "node scripts/validate.mjs && node --test tests/",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node scripts/validate.mjs && node --test \"tests/*.test.mjs\"",
     "build:zip": "python scripts/build_zip.py",
     "prepublishOnly": "npm run check"
   },
