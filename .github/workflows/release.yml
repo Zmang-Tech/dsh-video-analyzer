@@ -14,8 +14,11 @@ jobs:
     env:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      - name: Clone source
+        run: |
+          ref="${{ github.ref_name }}"
+          if [ -z "$ref" ] || [ "$ref" = "main" ] || [ "$ref" = "dev" ]; then ref="dev"; fi
+          git clone --depth 1 --branch "$ref" "https://github.com/${{ github.repository }}.git" .
 
       - name: Set up Node
         uses: actions/setup-node@v5
